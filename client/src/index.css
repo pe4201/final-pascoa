@@ -1,0 +1,273 @@
+/* 
+  Design Philosophy: "Urgência Vibrante"
+  - Bold Brazilian E-commerce style
+  - Paleta: Roxo profundo + Amarelo páscoa + Verde (frete) + Vermelho (urgência)
+  - Tipografia: Montserrat (bold/display) + Nunito (corpo)
+  - Foco em conversão, prova social e urgência visual
+*/
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Custom brand colors */
+  --color-brand-purple: oklch(0.38 0.18 295);
+  --color-brand-yellow: oklch(0.82 0.18 85);
+  --color-brand-green: oklch(0.52 0.17 145);
+  --color-brand-red: oklch(0.55 0.22 25);
+  --color-brand-orange: oklch(0.68 0.19 55);
+}
+
+:root {
+  --primary: oklch(0.38 0.18 295);
+  --primary-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.38 0.18 295);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --chart-1: oklch(0.38 0.18 295);
+  --chart-2: oklch(0.82 0.18 85);
+  --chart-3: oklch(0.52 0.17 145);
+  --chart-4: oklch(0.55 0.22 25);
+  --chart-5: oklch(0.68 0.19 55);
+  --radius: 0.75rem;
+  --background: oklch(0.98 0.003 290);
+  --foreground: oklch(0.15 0.01 290);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 290);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 290);
+  --secondary: oklch(0.96 0.005 290);
+  --secondary-foreground: oklch(0.35 0.01 290);
+  --muted: oklch(0.96 0.003 290);
+  --muted-foreground: oklch(0.55 0.01 290);
+  --accent: oklch(0.96 0.005 290);
+  --accent-foreground: oklch(0.15 0.01 290);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0.005 290);
+  --input: oklch(0.9 0.005 290);
+  --ring: oklch(0.38 0.18 295);
+  --sidebar: oklch(0.98 0.003 290);
+  --sidebar-foreground: oklch(0.15 0.01 290);
+  --sidebar-accent: oklch(0.96 0.005 290);
+  --sidebar-accent-foreground: oklch(0.15 0.01 290);
+  --sidebar-border: oklch(0.9 0.005 290);
+  --sidebar-ring: oklch(0.38 0.18 295);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+@keyframes slide-in-bottom {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes star-fill {
+  from { color: #d1d5db; }
+  to { color: #f59e0b; }
+}
+
+@keyframes flip-number {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes notification-slide {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { transform: translateX(0); opacity: 1; }
+  85% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1.5s infinite;
+}
+
+.animate-slide-in-bottom {
+  animation: slide-in-bottom 0.4s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-notification-slide {
+  animation: notification-slide 4s ease-in-out forwards;
+}
+
+/* Gradient backgrounds */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, oklch(0.38 0.18 295) 0%, oklch(0.28 0.2 295) 100%);
+}
+
+.bg-hero-overlay {
+  background: linear-gradient(to right, rgba(30, 10, 60, 0.92) 0%, rgba(30, 10, 60, 0.7) 50%, rgba(30, 10, 60, 0.2) 100%);
+}
+
+/* Trust bar */
+.trust-bar {
+  background: linear-gradient(90deg, oklch(0.28 0.2 295) 0%, oklch(0.38 0.18 295) 50%, oklch(0.28 0.2 295) 100%);
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(107, 33, 168, 0.2);
+}
+
+/* Star rating animation */
+.star-animated {
+  animation: star-fill 0.3s ease-out forwards;
+}
+
+/* Sticky header shadow */
+.header-scrolled {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* QR Code container */
+.qr-container {
+  background: white;
+  border: 3px solid oklch(0.38 0.18 295);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Progress bar for free shipping */
+.shipping-progress {
+  background: linear-gradient(90deg, oklch(0.52 0.17 145), oklch(0.62 0.17 145));
+  transition: width 0.5s ease;
+}
+
+/* Confetti pieces */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: confetti-fall linear forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
